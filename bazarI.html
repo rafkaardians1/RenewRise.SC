@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita &amp; Kabar Terbaru | Glossera — RenewRise SC</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a0f1c',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#faf9f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .shine-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 50%, #d97706 100%);
+        }
+        .text-shine {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .modal-enter {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .filter-btn.active {
+            background-color: #0f172a;
+            color: #fbbf24;
+            border-color: #0f172a;
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy-900 antialiased selection:bg-gold-300 selection:text-navy-900">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Brand -->
+                <a href="index_2.html#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl shine-gradient flex items-center justify-center text-navy-950 shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-sparkles text-lg"></i>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xl font-extrabold tracking-tight text-navy-900">Glossera</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-gold-600">by RenewRise SC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="index_2.html#beranda" class="hover:text-gold-600 transition-colors">Beranda</a>
+                    <a href="index_2.html#keunggulan" class="hover:text-gold-600 transition-colors">Keunggulan</a>
+                    <a href="index_2.html#produk" class="hover:text-gold-600 transition-colors">Produk</a>
+                    <a href="index_2.html#visi" class="hover:text-gold-600 transition-colors">Visi (APEC)</a>
+                    <a href="berita.html" class="text-gold-600 font-bold transition-colors">Berita</a>
+                    <a href="index_2.html#tim" class="hover:text-gold-600 transition-colors">Tim</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-navy-900 text-white hover:bg-navy-800 hover:shadow-lg transition-all">Kontak</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-xl px-4 py-4 space-y-2">
+            <a href="index_2.html#beranda" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Beranda</a>
+            <a href="index_2.html#keunggulan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Keunggulan</a>
+            <a href="index_2.html#produk" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Produk</a>
+            <a href="index_2.html#visi" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Visi (APEC)</a>
+            <a href="berita.html" class="block px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-50 text-gold-600">Berita</a>
+            <a href="index_2.html#tim" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Tim</a>
+            <a href="#kontak" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white text-center mt-2">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Berita -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-navy-950 text-white">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold mb-5">
+                <i class="fa-solid fa-newspaper text-xs"></i>
+                <span>Kabar Terbaru • RenewRise SC</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                Berita <span class="text-gold-400">Glossera</span> &amp; Kegiatan
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Ikuti perkembangan terbaru seputar peluncuran produk, event sekolah, kolaborasi, serta tips merawat barang berbahan kulit dari tim RenewRise SC.
+            </p>
+        </div>
+    </section>
+
+    <!-- Berita Utama (Featured) & Daftar Berita -->
+    <main class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button type="button" onclick="filterNews('semua', this)" class="filter-btn active px-5 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-navy-900 hover:border-gold-400 transition-all">
+                    Semua
+                </button>
+                <button type="button" onclick="filterNews('produk', this)" class="filter-btn px-5 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-navy-900 hover:border-gold-400 transition-all">
+                    Produk
+                </button>
+                <button type="button" onclick="filterNews('kegiatan', this)" class="filter-btn px-5 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-navy-900 hover:border-gold-400 transition-all">
+                    Kegiatan
+                </button>
+                <button type="button" onclick="filterNews('edukasi', this)" class="filter-btn px-5 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-navy-900 hover:border-gold-400 transition-all">
+                    Edukasi
+                </button>
+            </div>
+
+            <!-- Kartu Berita Utama (Featured) -->
+            <article data-category="produk" class="news-card mb-12 bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-6 h-64 lg:h-auto bg-gradient-to-br from-navy-900 to-navy-800 relative flex items-center justify-center overflow-hidden">
+                    <span class="absolute top-4 left-4 z-10 px-3.5 py-1 rounded-full shine-gradient text-navy-950 text-xs font-extrabold uppercase tracking-wider shadow-md">
+                        Terbaru
+                    </span>
+                    <img src="berita-1.jpg" alt="Grand Launching Glossera by RenewRise SC" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full items-center justify-center text-gold-400 text-6xl">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                </div>
+                <div class="lg:col-span-6 p-8 md:p-10 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 text-xs mb-4">
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold">Produk</span>
+                        <span class="text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>09 Des 2026</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-3 leading-snug">
+                        Grand Launching Glossera: Solusi Pengkilat Kulit Praktis dari RenewRise SC
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        RenewRise SC resmi menghadirkan Glossera dalam tiga pilihan varian—versi Hemat (tanpa lap), Lengkap (dengan lap), dan Versi Buket spesial untuk kado. Dirancang anti lengket, praktis berbentuk spray, dan ramah lingkungan.
+                    </p>
+                    <div>
+                        <button type="button" onclick="openNewsModal('launching')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy-900 text-white text-sm font-semibold hover:bg-gold-500 hover:text-navy-950 transition-colors">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Grid Kartu Berita -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Berita 2 -->
+                <article data-category="kegiatan" class="news-card bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-amber-50 via-amber-100 to-orange-100 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-2.jpg" alt="Stand RenewRise SC di Event Sekolah" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-gold-600 text-4xl">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 font-bold">Kegiatan</span>
+                            <span class="text-slate-400 font-medium">19 Des 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                            RenewRise SC Ramaikan dies natalis SMPN 1 Krian
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Dalam memeriahkan Dies Natalies SMP Negeri 1 Krian, RenewRise Student Company hadir dengan menghadirkan produk Glossera.
+                            Dari mimpi menjadi kenyataan, ayo lihat kami di SMPN 1 krian. <i>Grow Together, Shine Brighter</i>
+                        </p>
+                        <button type="button" onclick="openNewsModal('event')" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Berita 3 -->
+                <article data-category="edukasi" class="news-card bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-3.jpg" alt="Tips Merawat Sepatu dan Tas Kulit" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-navy-800 text-4xl">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold">Edukasi</span>
+                            <span class="text-slate-400 font-medium">25 Des 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                            Tips Merawat Sepatu &amp; Tas Kulit Agar Tetap Awet
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Langkah sederhana menjaga kelembapan dan kilap barang kulit alami maupun sintetis setiap hari tanpa merusak permukaannya.
+                        </p>
+                        <button type="button" onclick="openNewsModal('tips')" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Berita 4 -->
+                <article data-category="produk" class="news-card bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-amber-100/70 to-orange-50 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-4.jpg" alt="Glossera Versi Buket" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-gold-600 text-4xl">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold">Kegiatan</span>
+                            <span class="text-slate-400 font-medium">20 Des 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                           Gloserra bersinar di BUNGKASAI 2026
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Hari Minggu tanggal 20 Desember 2026, RenewRise SC membuka standnya pada acara Bungkasai 2026 : Musyawarah Guru
+                            Mata Pelajaran Bahasa Jepang di SMA Negeri 1 Krian....Lihat detail
+                        </p>
+                        <button type="button" onclick="openNewsModal('buket')" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-navy-950 text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl shine-gradient flex items-center justify-center text-navy-950">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white leading-none">Glossera</h3>
+                            <p class="text-xs text-gold-400 font-semibold uppercase tracking-wider mt-0.5">by RenewRise SC</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gold-300 italic font-medium">"Grow Together, Shine Brighter"</p>
+                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                        Solusi pengkilat sepatu modern yang praktis, aman, dan ramah kantong untuk menunjang penampilan terbaikmu setiap hari.
+                    </p>
+                </div>
+
+                <!-- Media Sosial -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Media Sosial</h4>
+                    <a href="https://instagram.com/renewrise_sc_smanika" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 hover:bg-white/10 transition-all group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Instagram Resmi</p>
+                            <p class="text-sm font-bold text-white group-hover:text-gold-400 transition-colors">@renewrise_sc_smanika</p>
+                        </div>
+                    </a>
+                    <br>
+                    <a href="https://wa.me/6285746911934" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 transition-colors">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[11px] text-slate-400">Whatsapp</p>
+                            <p class="text-sm font-bold text-white">+62 85746911934</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Lokasi</h4>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Jl. Gubernur Sunandar Priyo Sudarmo, SMAN 1 Krian, Krian, <b>Sidoarjo, Jawa Timur 61261</b>
+                            </p>
+                            <p class="text-sm text-slate-400">Indonesia</p>
+                        </div>
+                    </div>
+                    <a href="index_2.html#beranda" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 hover:text-gold-300 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Kembali ke Halaman Utama</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>
+                    <p>Copyright &copy; 2026 RenewRise SC. All rights reserved.</p>
+                    <p>Glossera • Grow Together, Shine Brighter</p>
+                </div>
+                <p>web by <a href="https://rafkaxkaka.netlify.app" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300">Rafkaxkaka</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Baca Berita Lengkap -->
+    <div id="newsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-enter bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 relative">
+            <button type="button" onclick="closeNewsModal()" class="sticky top-4 float-right mr-4 mt-4 w-9 h-9 rounded-full bg-slate-100 text-navy-900 hover:bg-slate-200 flex items-center justify-center z-10 transition-colors" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="p-7 sm:p-9 clear-both">
+                <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+                    <span id="modalCategory" class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold"></span>
+                    <span id="modalDate" class="text-slate-400 font-medium"></span>
+                </div>
+                <h2 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-5 leading-snug"></h2>
+                <div id="modalBody" class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 mb-8"></div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="index_2.html#produk" class="flex-1 py-3 rounded-xl bg-gold-500 text-navy-950 text-center text-sm font-semibold hover:bg-gold-600 transition-colors">
+                        Lihat Produk Glossera
+                    </a>
+                    <button type="button" onclick="closeNewsModal()" class="flex-1 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Data Berita Lengkap
+        const newsData = {
+            launching: {
+                category: 'Produk',
+                date: '09 Des 2026',
+                title: 'Grand Launching Glossera: Solusi Pengkilat Kulit Praktis dari RenewRise SC',
+                body: `
+                    <p>RenewRise SC dari SMAN 1 Krian resmi meluncurkan produk unggulan <strong>Glossera</strong>, pengkilat barang berbahan kulit alami maupun sintetis yang praktis digunakan kapan saja.</p>
+                    <p>Tersedia dalam tiga varian yang bisa disesuaikan dengan kebutuhan:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Glossera Hemat (Tanpa Lap)</strong> — Rp 16.000 / 30 ml</li>
+                        <li><strong>Glossera Lengkap (Dengan Lap)</strong> — Rp 18.000 / 30 ml</li>
+                        <li><strong>Glossera Versi Buket</strong> — Rp 25.000 (spesial kado)</li>
+                    </ul>
+                    <p>Dengan formula anti lengket, aroma netral, dan kemasan spray yang mudah dibawa, Glossera membantu menjaga tampilan sepatu, tas, serta dompet kulit tetap bersih dan berkilau.</p>
+                `
+            },
+            event: {
+                category: 'Kegiatan',
+                date: '19 Des 2026',
+                title: 'RenewRise SC Ramaikan dies natalis di SMPN 1 Krian',
+                body: `
+                    <p>Pada hari Sabtu 19 Desember 2026, Tim RenewRise SC ikut memeriahkan dies natalis ke-67 di SMPN 1 Krian. Para pengunjung berkesempatan melihat langsung demo penggunaan Glossera pada sepatu dan tas kulit.</p>
+                    <p>Kegiatan ini menjadi langkah nyata dalam mewujudkan semangat kewirausahaan sekaligus memperkenalkan produk Gloserra kepada masyarakat umum. <i>Grow Together, Shine Brighter</i></p>
+                `
+            },
+            tips: {
+                category: 'Edukasi',
+                date: '25 Des 2026',
+                title: 'Tips Merawat Sepatu & Tas Kulit Agar Tetap Awet',
+                body: `
+                    <p>Barang berbahan kulit membutuhkan perawatan sederhana agar tidak mudah kusam atau retak. Berikut tiga langkah praktis yang bisa kamu terapkan:</p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>Bersihkan debu atau kotoran kering dengan kain lembut sebelum mengaplikasikan pengkilat.</li>
+                        <li>Semprotkan Glossera secukupnya secara merata, lalu usap perlahan menggunakan kain lap.</li>
+                        <li>Simpan sepatu atau tas kulit di tempat yang kering dan tidak lembap.</li>
+                    </ol>
+                `
+            },
+            buket: {
+                category: 'Produk',
+                date: '20 Des 2026',
+                title: 'Glossera bersinar di BUNGKASAI 2026',
+                body: `
+                    <p>Tanggal 20 Desember 2026 atau pada hari minggu, Bungkasai 2026 diadakan di SMAN 1 Krian. Dalam memperkenalkan Gloserra, RenewRise SC 
+                        membuka stand dan ikut meramaikan kegiatan Bungkasai 2026. Bungkasai 2026 di SMAN 1 Krian adalah event musyawarah guru mata pelajaran (MGMP)
+                        tingkat jawa timur dalam mempertemukan seluruh peserta Bungkasai lomba Presentasi Bahasa Jepang. </p>
+                    <p>Kegiatan Bungkasai juga dihadiri beberapa warga negara asing asal Jepang sehingga membuka kesempatan Renewrise dalam 
+                        memperkenalkan Gloserra tak hanya di tingkat Provinsi melainkan juga di tingkat Internasional.</p>
+                    <p><b>共に成長する</b><i>Grow Together</i></p>
+                    <p><b>より明るく輝く</b> <i>Shine Brighter</i></p>
+                        `
+                    }
+        };
+
+        // Filter Berita berdasarkan Kategori
+        function filterNews(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            document.querySelectorAll('.news-card').forEach(card => {
+                if (category === 'semua' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Buka & Tutup Modal Berita
+        function openNewsModal(key) {
+            const data = newsData[key];
+            if (!data) return;
+
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalDate').textContent = data.date;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+
+            document.getElementById('newsModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'newsModal') closeNewsModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeNewsModal();
+        });
+    </script>
+</body>
+</html>

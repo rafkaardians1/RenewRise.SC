@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossera | RenewRise SC — Grow Together, Shine Brighter</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a0f1c',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#faf9f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efek kilau halus untuk aksen emas */
+        .shine-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 50%, #d97706 100%);
+        }
+        .text-shine {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animasi modal */
+        .modal-enter {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy-900 antialiased selection:bg-gold-300 selection:text-navy-900">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xl font-extrabold tracking-tight text-navy-900">Glossera</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-gold-600">by RenewRise SC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-gold-600 transition-colors">Beranda</a>
+                    <a href="#keunggulan" class="hover:text-gold-600 transition-colors">Keunggulan</a>
+                    <a href="#produk" class="hover:text-gold-600 transition-colors">Produk</a>
+                    <a href="#visi" class="hover:text-gold-600 transition-colors">Visi (APEC)</a>
+                    <a href="#berita" class="hover:text-gold-600 transition-colors">Berita</a>
+                    <a href="#tim" class="hover:text-gold-600 transition-colors">Tim</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-navy-900 text-white hover:bg-navy-800 hover:shadow-lg transition-all">Kontak</a>
+                    
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-xl px-4 py-4 space-y-2">
+            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Beranda</a>
+            <a href="#keunggulan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Keunggulan</a>
+            <a href="#produk" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Produk</a>
+            <a href="#visi" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Visi (APEC)</a>
+            <a href="#berita" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Berita</a>
+            <a href="#tim" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-gold-600">Tim</a>
+            <a href="#kontak" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white text-center mt-2">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-navy-950 text-white">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-star text-xs"></i>
+                        <span>RenewRise SC • Student Company</span>
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-4">
+                        Glossera
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-medium text-gold-400 italic mb-6">
+                        "Grow Together, Shine Brighter"
+                    </p>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Pengkilat barang-barang berbahan kulit alami dan kulit sintesis dari <strong class="text-white">RenewRise SC</strong>. Sepatu kulit mengkilap, dompet kulit bersinar dan tas kulit tampak baru kembali dengan <strong class="text-white">Glossera</strong>!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#produk" class="w-full sm:w-auto px-8 py-3.5 rounded-full shine-gradient text-navy-950 font-bold shadow-lg shadow-gold-500/25 hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                            <span>Lihat Produk</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#keunggulan" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 transition-colors flex items-center justify-center gap-2">
+                            <span>Keunggulan produk</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-white/10 p-8 shadow-2xl flex flex-col items-center justify-center text-center group">
+                        <div class="w-40 h-40 rounded-full shine-gradient/20 bg-gold-500/15 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 relative">
+                            <div class="absolute inset-2 rounded-full border border-dashed border-gold-400/50 animate-[spin_20s_linear_infinite]"></div>
+                            <i class="fa-solid fa-spray-can-sparkles text-6xl text-gold-400 drop-shadow-lg"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-1">Glossera Spray</h2>
+                        <p class="text-slate-400 text-sm mb-4">Kilap Instan • Ramah lingkungan • Harga bersahabat</p>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-gold-300 font-medium">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Mulai dari Rp 16.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Produk & 5 Keunggulan Utama -->
+    <section id="keunggulan" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200/60">Tentang Produk</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-4 mb-4">
+                    Mengapa Memilih <span class="text-shine">Glossera</span>?
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    <strong>Glossera</strong> adalah pengkilat sepatu praktis yang menjaga tampilan sepatu tetap bersih, mengkilap, dan terawat. Berikut adalah 5 keunggulan utama yang kami tawarkan untuk mendukung kepercayaan dirimu setiap langkah.
+                </p>
+            </div>
+
+            <!-- 5 Kartu Keunggulan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Keunggulan 1 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-200/80 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">1. Anti lengket & tahan lama</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Formula khusus yang tidak lengket, cepat kering, dan memberikan kilap tahan lama pada permukaan kulit.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-200/80 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">2. Multifungsi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dapat digunakan pada tas, dompet, sepatu atau barang-barang berbahan kulit alami atau sintesis lainnya.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-200/80 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">3. Praktis & Ekonomis</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kemasan praktis berbentuk spray yang mudah dibawa dan ekonomis untuk digunakan kapan saja, di mana saja.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 4 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-200/80 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-300 group lg:col-start-1">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">4. Menjaga Kualitas & Kelembapan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Tidak hanya mengkilapkan, tetapi juga membantu melembabkan dan menjaga kondisi kulit tas atau barang-barang kulit alami atau sintesis lainnya.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 5 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-200/80 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-300 group md:col-span-2 lg:col-span-2 flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl shine-gradient text-navy-950 flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1.5">5. Aroma yang netral </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                           Glossera berbau netral dan tidak menyengat. Cairannya yang netral dapat dipakai untuk semua barang berbahan kulit baik berwarna atau tidak.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog 3 Produk (Interaktif) -->
+    <section id="produk" class="py-20 md:py-28 bg-cream border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-100/70 px-3.5 py-1.5 rounded-full">Katalog Produk</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-4 mb-4">
+                    Pilihan Varian <span class="text-shine">Glossera</span>
+                </h2>
+                <p class="text-slate-600">
+                    Klik salah satu kartu produk di bawah ini untuk melihat deskripsi lengkap dan isi paketnya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Produk 1: Versi Buket -->
+                <div onclick="openProductModal('buket')" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-2xl hover:border-gold-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 bg-gradient-to-br from-amber-50 via-amber-100/60 to-orange-50 flex items-center justify-center p-6 overflow-hidden">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-bold shadow-sm">
+                            Spesial Kado
+                        </span>
+                        <div class="w-28 h-28 rounded-3xl bg-white shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-amber-200">
+                            <i class="fa-solid fa-gift text-5xl text-gold-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Glossera Versi Buket</h3>
+                        <p class="text-2xl font-extrabold text-gold-600 mb-3">Rp 25.000</p>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">
+                            Paket eksklusif Glossera yang dikemas dalam bentuk buket dan bunga cantik yang menawan, siap untuk dijadikan hadiah spesial bagi orang tersayang.
+                        </p>
+                        <button type="button" class="w-full py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center gap-2">
+                            <span>Lihat Deskripsi</span>
+                            <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                        <button type="button" class="w-full mt-3 py-3 rounded-xl bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-600 transition-colors flex items-center justify-center gap-2">
+                            <a href="#" class="text-decoration-none">Pesan Sekarang</a>
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 2: Versi Biasa (Tanpa Lap) -->
+                <div onclick="openProductModal('tanpa-lap')" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-2xl hover:border-gold-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 bg-gradient-to-br from-slate-100 to-slate-200/70 flex items-center justify-center p-6 overflow-hidden">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold shadow-sm">
+                            Paling Hemat
+                        </span>
+                        <div class="w-28 h-28 rounded-3xl bg-white shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-slate-200">
+                            <i class="fa-solid fa-bottle-droplet text-5xl text-navy-800"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Glossera Hemat (tanpa lap)</h3>
+                        <p class="text-2xl font-extrabold text-gold-600 mb-3">Rp 16.000</p>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">
+                            Pilihan ekonomis untuk isi ulang atau kamu yang sudah memiliki kain lap sendiri di rumah. Ramah lingkungan dan hemat di kantong. berat bersih 30 ml.
+                        </p>
+                        <button type="button" class="w-full py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center gap-2">
+                            <span>Lihat Deskripsi</span>
+                            <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                        <button type="button" class="w-full mt-3 py-3 rounded-xl bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-600 transition-colors flex items-center justify-center gap-2">
+                            <a href="#" class="text-decoration-none">Pesan Sekarang</a>
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 3: Versi Biasa (Dengan Lap) -->
+                <div onclick="openProductModal('dengan-lap')" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-2xl hover:border-gold-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center p-6 overflow-hidden">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-bold shadow-sm">
+                            Best Seller
+                        </span>
+                        <div class="w-28 h-28 rounded-3xl bg-white/10 backdrop-blur-sm shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-white/20">
+                            <i class="fa-solid fa-box-open text-5xl text-gold-400"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Glossera (Dengan Lap)</h3>
+                        <p class="text-2xl font-extrabold text-gold-600 mb-3">Rp 18.000</p>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">
+                            Paket lengkap siap pakai yang sudah dilengkapi kain lap lembut agar hasil kilap makin maksimal. berat bersih 30 ml.
+                        </p>
+                        <button type="button" class="w-full py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors flex items-center justify-center gap-2">
+                            <span>Lihat Deskripsi</span>
+                            <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                        <button type="button" class="w-full mt-3 py-3 rounded-xl bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-600 transition-colors flex items-center justify-center gap-2">
+                            <span>Pesan Sekarang</span>
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi Perusahaan (APEC) -->
+    <section id="visi" class="py-20 md:py-28 bg-navy-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.12),transparent_40%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15">Visi RenewRise SC</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-4 mb-4">
+                    Nilai & Visi <span class="text-gold-400">APEC</span>
+                </h2>
+                <p class="text-slate-300">
+                    Landasan kami dalam membangun produk berkualitas dan bertumbuh bersama menuju masa depan yang lebih bersinar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- A - Adaptive -->
+                <div class="p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-400/60 hover:bg-white/10 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl shine-gradient text-navy-950 font-extrabold text-2xl flex items-center justify-center mb-5 shadow-lg shadow-gold-500/20">
+                        A
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Adaptive</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Adaptif terhadap kebutuhan dan tren perawatan barang-barang dari kulit baik alami maupun sintesis.
+                    </p>
+                </div>
+
+                <!-- P - Professional -->
+                <div class="p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-400/60 hover:bg-white/10 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl shine-gradient text-navy-950 font-extrabold text-2xl flex items-center justify-center mb-5 shadow-lg shadow-gold-500/20">
+                        P
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Professional</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Profesional dalam kualitas produk dan pelayanan pelanggan.
+                    </p>
+                </div>
+
+                <!-- E - Eco-friendly -->
+                <div class="p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-400/60 hover:bg-white/10 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl shine-gradient text-navy-950 font-extrabold text-2xl flex items-center justify-center mb-5 shadow-lg shadow-gold-500/20">
+                        E
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Educatif</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Mengedukasi tentang pentingnya pengkilap sepatu ramah lingkungan.
+                    </p>
+                </div>
+
+                <!-- C - Collaborative -->
+                <div class="p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-400/60 hover:bg-white/10 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl shine-gradient text-navy-950 font-extrabold text-2xl flex items-center justify-center mb-5 shadow-lg shadow-gold-500/20">
+                        C
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Creatif</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Kreatif dalam inovasi produk dan strategi pemasaran yang menarik.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- BERITA -->
+     <!-- Berita & Kabar Terbaru -->
+    <section id="berita" class="py-20 md:py-28 bg-cream border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-100/70 px-3.5 py-1.5 rounded-full">Kabar Terbaru</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-4 mb-4">
+                    Berita <span class="text-shine">RenewRise SC</span> & Glossera
+                </h2>
+                <p class="text-slate-600">
+                    Informasi terbaru seputar peluncuran produk, kegiatan bazar atau event, dan perjalanan tim Glossera.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Berita 1 -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-1.jpg" alt="Peluncuran Glossera" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-gold-400 text-4xl">
+                            <i class="fa-solid fa-newspaper"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold">STAND</span>
+                            <span class="text-slate-400 font-medium">19 Desember 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                            RenewRise SC meramaikan dies natalis SMPN 1 Krian
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Dalam memeriahkan Dies Natalies SMP Negeri 1 Krian, RenewRise Student Company hadir dengan menghadirkan produk Glossera.
+                            Dari mimpi menjadi kenyataan, ayo lihat kami di SMPN 1 krian. <i>Grow Together, Shine Brighter</i>
+                        </p>
+                        <a href="bazarI.html" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+
+                <!-- Berita 2 -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-amber-50 via-amber-100 to-orange-100 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-2.jpg" alt="Kegiatan RenewRise SC" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-gold-600 text-4xl">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 font-bold">STAND</span>
+                            <span class="text-slate-400 font-medium">20 Desember 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                            Gloserra bersinar di BUNGKASAI 2026
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Hari Minggu tanggal 20 Desember 2026, RenewRise SC membuka standnya pada acara Bungkasai 2026 : Musyawarah Guru
+                            Mata Pelajaran Bahasa Jepang di SMA Negeri 1 Krian....Lihat detail
+                        </p>
+                        <a href="bazarI.html" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Berita 3 -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center relative overflow-hidden">
+                        <img src="berita-3.jpg" alt="Tips Perawatan Kulit" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-navy-800 text-4xl">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-gold-600 font-bold">Edukasi</span>
+                            <span class="text-slate-400 font-medium">25 Des 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2 leading-snug">
+                            Tips Merawat Sepatu & Tas Kulit
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
+                            Bingung cara merawat sepatu atau tas dari kulit baik asli atau sintesis. Tenang, sobat Renewrise akan menjelaskan 
+                            beberapa tips ampuh merawat sepatu juga tas dari kulit alami atau sintesis. ...Lihat detail
+                        </p>
+                        <a href="bazarI.html" class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- LPJ -->
+     <section id="laba-bersih" class="py-16 md:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-100/70 px-3.5 py-1.5 rounded-full">Keuangan</span>
+            <h2 class="text-3xl font-extrabold text-navy-900 mt-4">
+                Laporan <span class="text-shine">Laba Bersih</span>
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">Periode: Desember 2026</p>
+        </div>
+
+        <div class="bg-cream rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="divide-y divide-slate-200 text-sm sm:text-base">
+                <!-- Pendapatan -->
+                <div class="flex items-center justify-between px-6 py-4">
+                    <span class="font-semibold text-navy-900">1. Total Pendapatan Penjualan (Omzet)</span>
+                    <span class="font-bold text-navy-900">Rp 564.000</span>
+                </div>
+
+                <!-- HPP / Modal -->
+                <div class="flex items-center justify-between px-6 py-4 text-slate-600">
+                    <span>2. Modal</span>
+                    <span class="font-semibold text-red-600">- Rp. 200.000 </span>
+                </div>
+
+                <!-- Biaya Operasional -->
+                <div class="flex items-center justify-between px-6 py-4 text-slate-600">
+                    <span>3. Biaya Operasional</span>
+                    <span class="font-semibold text-red-600">- Rp. 285.500</span>
+                </div>
+
+                <!-- Laba Bersih -->
+                <div class="flex items-center justify-between px-6 py-5 bg-navy-900 text-white">
+                    <span class="font-extrabold text-lg">Laba Bersih</span>
+                    <span class="font-extrabold text-xl text-gold-400">Rp 78.500</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Struktur Tim / 8 Divisi (Interaktif) -->
+    <section id="tim" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200/60">Struktur Organisasi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-4 mb-4">
+                    Tim <span class="text-shine">RenewRise SC</span>
+                </h2>
+                <p class="text-slate-600">
+                    Klik salah satu kotak divisi di bawah ini untuk menampilkan nama dan jabatan anggota.
+                </p>
+            </div>
+
+            <!-- Grid 8 Kotak Divisi -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- 1. CEO -->
+                <button type="button" onclick="openTeamModal('ceo')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">CEO</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 2. SECRETARY -->
+                <button type="button" onclick="openTeamModal('secretary')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">SECRETARY</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 3. FINANCE -->
+                <button type="button" onclick="openTeamModal('finance')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">FINANCE</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 4. PRODUKSI -->
+                <button type="button" onclick="openTeamModal('produksi')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">PRODUKSI</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 5. MARKETING -->
+                <button type="button" onclick="openTeamModal('marketing')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">MARKETING</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 6. SALES -->
+                <button type="button" onclick="openTeamModal('sales')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">SALES</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 7. HRD -->
+                <button type="button" onclick="openTeamModal('hrd')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">HRD</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+
+                <!-- 8. PR -->
+                <button type="button" onclick="openTeamModal('pr')" class="p-6 rounded-3xl bg-cream border border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900">PR</h3>
+                    <p class="text-xs text-slate-500 mt-1">Klik untuk detail</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-navy-950 text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl shine-gradient flex items-center justify-center text-navy-950">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white leading-none">Glossera</h3>
+                            <p class="text-xs text-gold-400 font-semibold uppercase tracking-wider mt-0.5">by RenewRise SC</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gold-300 italic font-medium">"Grow Together, Shine Brighter"</p>
+                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                        Solusi pengkilat sepatu modern yang praktis, aman, dan ramah kantong untuk menunjang penampilan terbaikmu setiap hari.
+                    </p>
+                </div>
+
+                <!-- Media Sosial Instagram -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Media Sosial</h4>
+                    <a href="https://instagram.com/renewrise_sc_smanika" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 hover:bg-white/10 transition-all group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Instagram Resmi</p>
+                            <p class="text-sm font-bold text-white group-hover:text-gold-400 transition-colors">@renewrise_sc_smanika</p>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/85746911934" target="_blank" rel="noonpener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] text-slate-400">Whatsapp</p>
+                        <p class="text-sm font-bold text-white">+62 85746911934</p>
+                    </div>
+                </a>
+                </div>
+
+                <!-- Lokasi -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Lokasi</h4>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Jl. Gubernur Sunandar Priyo sudarmo, SMAN 1 Krian, Krian, <b>Sidoarjo, Jawa Timur 61261</b>
+                            </p>
+                            <p class="text-sm text-slate-400">Indonesia</p>
+                        </div>
+                    </div>
+                    <!--PERUSAHAAN -->
+                     <a href="Anggota SC.html" target="_blank" rel="noonpener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-user"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] text-slate-400">Tentang Kami</p>
+                        <p class="text-sm font-bold text-white">RenewRise SC</p>
+                    </div>
+                </a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div style="display: block;">
+                    <p>Copyright &copy; 2026 RenewRise SC. All rights reserved.</p>
+                    <p>Glossera • Grow Together, Shine Brighter</p>
+                </div>
+                <p>web by <a href="https://rafkaxkaka.netlify.app" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300">Rafkaxkaka</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Produk -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'productModal')">
+        <div class="modal-enter bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 relative">
+            <button type="button" onclick="closeModal('productModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-navy-900 hover:bg-slate-100 flex items-center justify-center shadow-md z-10 transition-colors" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="productModalHeader" class="h-44 flex items-center justify-center p-6">
+                <div id="productModalIconWrap" class="w-24 h-24 rounded-3xl bg-white shadow-lg flex items-center justify-center">
+                    <i id="productModalIcon" class="text-5xl"></i>
+                </div>
+            </div>
+            <div class="p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 id="productModalTitle" class="text-2xl font-extrabold text-navy-900"></h3>
+                    <span id="productModalPrice" class="px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 font-extrabold text-sm"></span>
+                </div>
+                <p id="productModalDesc" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+                <div class="bg-cream rounded-2xl p-4 border border-slate-200/80 mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2.5">Isi Paket:</h4>
+                    <ul id="productModalItems" class="space-y-1.5 text-sm text-slate-700"></ul>
+                </div>
+
+                <button type="button" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-semibold hover:bg-gold-600 transition-colors mb-2 mt-3">
+                    <a href="https://wa.me/85746911934" class="text-decoration-none">Pesan Sekarang</a>
+                </button>
+                <button type="button" onclick="closeModal('productModal')" class="w-full py-3 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Divisi / Tim -->
+    <div id="teamModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'teamModal')">
+        <div class="modal-enter bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 relative text-center">
+            <button type="button" onclick="closeModal('teamModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-navy-900 hover:bg-slate-200 flex items-center justify-center z-10 transition-colors" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="pt-10 pb-8 px-7">
+                <!-- Avatar Foto Placeholder -->
+                <div id="teamModalAvatar" class="w-28 h-28 mx-auto rounded-full flex items-center justify-center text-white text-3xl font-extrabold shadow-xl ring-4 ring-gold-300/60 mb-5 overflow-hidden">
+                </div>
+                <span id="teamModalBadge" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 text-xs font-bold uppercase tracking-wider mb-2"></span>
+                <h3 id="teamModalName" class="text-2xl font-extrabold text-navy-900 mb-1"></h3>
+                <p id="teamModalRole" class="text-sm font-semibold text-slate-500 mb-4"></p>
+                <div class="bg-cream rounded-2xl p-4 border border-slate-200/80 text-sm text-slate-600 leading-relaxed mb-6" id="teamModalDesc"></div>
+                <a href="Anggota SC.html" class="text-decoration-none">
+                <button type="button" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-semibold hover:bg-gold-600 transition-colors mb-3">
+                    <span>Lihat Tim</span>
+                </button>
+                </a>
+                <button type="button" onclick="closeModal('teamModal')" class="w-full py-3 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Data Produk untuk Modal
+        const productData = {
+            'buket': {
+                title: 'Glossera Versi Buket',
+                price: 'Rp 25.000',
+                headerBg: 'bg-gradient-to-br from-amber-50 via-amber-100 to-orange-100',
+                iconClass: 'fa-solid fa-gift text-gold-600',
+                desc: 'Kemas spesial berbentuk buket elegan yang berisi produk pengkilat sepatu Glossera. Pilihan tepat untuk hadiah ulang tahun, wisuda, apresiasi teman, maupun kado unik yang bermanfaat.',
+                items: [
+                    '1x Pengkilat Sepatu Glossera 30 Ml',
+                    '1x Kain Lap Lembut',
+                    'Rangkaian Buket Estetik & Pita',
+                    'Kartu Ucapan (opsional)'
+                ]
+            },
+            'tanpa-lap': {
+                title: 'Glossera Versi Biasa (Tanpa Lap)',
+                price: 'Rp 16.000 / 30 Ml',
+                headerBg: 'bg-gradient-to-br from-slate-100 to-slate-200',
+                iconClass: 'fa-solid fa-bottle-droplet text-navy-800',
+                desc: 'Varian paling hemat dan praktis untuk kamu yang sudah memiliki kain lap di rumah atau ingin melakukan isi ulang (refill) pengkilat sepatu Glossera.',
+                items: [
+                    '1x Pengkilat Sepatu Glossera',
+                    'Kemasan Aman & Travel-Friendly',
+                    'Petunjuk Penggunaan'
+                ]
+            },
+            'dengan-lap': {
+                title: 'Glossera Versi Biasa (Dengan Lap)',
+                price: 'Rp 18.000 / 30 Ml',
+                headerBg: 'bg-gradient-to-br from-navy-900 to-navy-800',
+                iconClass: 'fa-solid fa-box-open text-gold-500',
+                desc: 'Paket lengkap siap pakai yang menjadi favorit pelanggan! Langsung dapatkan pengkilat sepatu Glossera beserta kain lap lembut untuk hasil kilap yang bersih dan maksimal.',
+                items: [
+                    '1x Pengkilat Sepatu Glossera',
+                    '1x Kain Lap Lembut Berkualitas',
+                    'Kemasan Praktis Siap Bawa',
+                    'Petunjuk Penggunaan'
+                ]
+            }
+        };
+
+        // Data 8 Divisi untuk Modal (Mudah diganti dengan nama & foto asli)
+        const teamData = {
+            'ceo': {
+                badge: 'CEO',
+                name: 'Shielomita Yasmine T',
+                role: 'Chief Executive Officer RenewRise SC',
+                initials: 'CEO',
+                bg: 'linear-gradient(135deg, #0f172a, #d97706)',
+                desc: 'Memimpin arah strategis, visi, dan misi RenewRise SC serta mengoordinasikan seluruh divisi agar tumbuh bersama dan bersinar lebih terang.'
+            },
+            'secretary': {
+                badge: 'SECRETARY',
+                name: 'Nisrina Mega Ahza',
+                role: 'Corporate Secretary',
+                initials: 'SEC',
+                bg: 'linear-gradient(135deg, #1e293b, #475569)',
+                desc: 'Mengelola administrasi perusahaan, dokumentasi rapat, arsip penting, serta kelancaran komunikasi internal antar divisi.'
+            },
+            'finance': {
+                badge: 'FINANCE',
+                name: 'Rafka Ardian Saputra',
+                role: 'Direktor Of Finance RenewRise SC',
+                initials: 'FIN',
+                bg: 'linear-gradient(135deg, #065f46, #10b981)',
+                desc: 'Mengatur perencanaan anggaran, pencatatan arus kas, perhitungan modal serta laba penjualan produk Glossera secara transparan.',
+            },
+            'produksi': {
+                badge: 'PRODUKSI',
+                name: 'Everald Anrias Danendra',
+                role: 'Direktor Of Production RenewRise SC',
+                initials: 'PRD',
+                bg: 'linear-gradient(135deg, #7c2d12, #f59e0b)',
+                desc: 'Bertanggung jawab atas proses pembuatan, pengemasan (termasuk versi buket), dan kontrol kualitas (QC) setiap unit Glossera.', 
+            },
+            'marketing': {
+                badge: 'MARKETING',
+                name: 'Nadhira Zayna R',
+                role: 'Direktor Of Marketing RenewRise SC',
+                initials: 'MKT',
+                bg: 'linear-gradient(135deg, #4c1d95, #8b5cf6)',
+                desc: 'Merancang strategi promosi kreatif, konten media sosial @glossera.renewrise, dan branding agar Glossera semakin dikenal luas.'
+            },
+            'sales': {
+                badge: 'SALES',
+                name: 'Jasmine Aisyah Nur L',
+                role: 'Direktor Of Sales RenewRise SC',
+                initials: 'SLS',
+                bg: 'linear-gradient(135deg, #1e3a8a, #3b82f6)',
+                desc: 'Menangani penjualan langsung maupun online, melayani pesanan pelanggan dengan ramah, dan mencapai target penjualan perusahaan.'
+            },
+            'hrd': {
+                badge: 'HRD',
+                name: 'Alika Putri Zaenal',
+                role: 'Direktor Of Human Resources RenewRise SC',
+                initials: 'HRD',
+                bg: 'linear-gradient(135deg, #831843, #ec4899)',
+                desc: 'Mengembangkan potensi anggota tim, menjaga kekompakan, serta menciptakan lingkungan kerja yang kolaboratif dan positif.'
+            },
+            'pr': {
+                badge: 'PR',
+                name: 'Naflah Mufidah',
+                role: 'Direktor of PR RenewRise SC',
+                initials: 'PR',
+                bg: 'linear-gradient(135deg, #134e4a, #14b8a6)',
+                desc: 'Membangun hubungan baik dengan pelanggan, mitra, serta masyarakat luas sekaligus menjaga citra positif RenewRise SC.'
+            }
+        };
+
+        // Fungsi Buka Modal Produk
+        function openProductModal(key) {
+            const data = productData[key];
+            if (!data) return;
+
+            document.getElementById('productModalHeader').className = `h-44 flex items-center justify-center p-6 ${data.headerBg}`;
+            document.getElementById('productModalIcon').className = `text-5xl ${data.iconClass}`;
+            document.getElementById('productModalTitle').textContent = data.title;
+            document.getElementById('productModalPrice').textContent = data.price;
+            document.getElementById('productModalDesc').textContent = data.desc;
+
+            const itemsEl = document.getElementById('productModalItems');
+            itemsEl.innerHTML = data.items.map(item => `
+                <li class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-check text-gold-600 text-xs"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('productModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Fungsi Buka Modal Divisi / Tim
+        function openTeamModal(key) {
+            const data = teamData[key];
+            if (!data) return;
+
+            const avatar = document.getElementById('teamModalAvatar');
+            avatar.style.background = data.bg;
+            avatar.textContent = data.initials;
+
+            document.getElementById('teamModalBadge').textContent = data.badge;
+            document.getElementById('teamModalName').textContent = data.name;
+            document.getElementById('teamModalRole').textContent = data.role;
+            document.getElementById('teamModalDesc').textContent = data.desc;
+
+            document.getElementById('teamModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Fungsi Tutup Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('productModal');
+                closeModal('teamModal');
+            }
+        });
+    </script>
+</body>
+</html>

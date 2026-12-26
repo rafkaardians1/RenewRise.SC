@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkenalan Tim | RenewRise SC — Glossera</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#091324',
+                            900: '#0F1E36',
+                            800: '#172B4D',
+                            700: '#213D6B',
+                        },
+                        gold: {
+                            200: '#F8E7B2',
+                            300: '#F3D573',
+                            400: '#E5C153',
+                            500: '#D4AF37',
+                            600: '#B89423',
+                        },
+                        cream: '#F8F5EE',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3D573 50%, #B89423 100%);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #B89423 0%, #D4AF37 50%, #9E7C14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-header {
+            background: rgba(15, 30, 54, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .connector-v {
+            width: 2px;
+            height: 28px;
+            background: linear-gradient(to bottom, #D4AF37, rgba(212, 175, 55, 0.25));
+            margin: 0 auto;
+        }
+        .modal-enter {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy-900 antialiased selection:bg-gold-200 selection:text-navy-900">
+
+    <!-- 1. Top Sticky Navbar -->
+    <header class="sticky top-0 z-40 glass-header border-b border-gold-500/20 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+            <!-- Tombol Kembali ke Beranda -->
+            <a href="index.html" class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 border border-gold-400/40 font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-95">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kembali ke Beranda</span>
+            </a>
+
+            <!-- Brand RenewRise SC -->
+            <div class="flex items-center gap-3 text-right">
+                <div class="hidden sm:block leading-tight">
+                    <p class="font-bold text-sm tracking-tight text-white">RenewRise SC</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-widest text-gold-300">Tim Kami</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-navy-950 shadow-md">
+                    <i class="fa-solid fa-users text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero / Logo Perusahaan, Arti Logo & 4 Nilai APEC -->
+    <section class="relative bg-navy-900 text-white pt-14 pb-16 md:pt-20 md:pb-24 overflow-hidden">
+        <!-- Ornamen cahaya lembut -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+           
+           <img src="logo.png" style="width: 12rem; height: 12rem; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto ;">
+
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-300 text-xs font-semibold uppercase tracking-widest mb-2 mt-2" >
+                Student Company
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-3">
+                RenewRise SC
+            </h1>
+            <p class="font-serif italic text-lg sm:text-2xl text-gold-300 mb-10">
+                "Grow Together, Shine Brighter"
+            </p>
+
+            <!-- Kartu Arti & Makna Logo -->
+            <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 text-left shadow-2xl mb-12">
+                <div class="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
+                    <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-navy-950 shrink-0">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">Arti & Makna Logo</h2>
+                        <p class="text-xs text-slate-300">Filosofi visual yang menjadi identitas RenewRise SC</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+                    <div class="p-4 rounded-2xl bg-navy-800/75 border border-white/10">
+                        <div class="flex items-center gap-2 text-gold-300 font-bold mb-1.5">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>Daun </span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                            Melambangkan pembaruan (<em>renew</em>), pertumbuhan dan kesegaran
+                    </div>
+                    <div class="p-4 rounded-2xl bg-navy-800/75 border border-white/10">
+                        <div class="flex items-center gap-2 text-gold-300 font-bold mb-1.5">
+                            <i class="fa-solid fa-sun"></i>
+                            <span>Matahari dan tumbuhan</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                           harapan, energi positif dan kebangkitan (Rise) sedangkan tumbuhan berarti kehidupan
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-navy-800/75 border border-white/10">
+                        <div class="flex items-center gap-2 text-blue-200 font-bold mb-1.5">
+                            <i class="fa-solid fa-circle"></i>
+                            <span>garis melingkar</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                           Garis melingkar pada logo memiliki filosofi yakni proses berkelanjutan
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-navy-800/75 border border-white/10">
+                        <div class="flex items-center gap-2 text-gold-300 font-bold mb-1.5">
+                            <i class="fa-solid fa-R"></i>
+                            <span>Huruf R</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                           Huruf R pada logo berarti identitas RenewRise serta awal dari pembaruan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Nilai Perusahaan (APEC) -->
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-300">Nilai Perusahaan</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+                    4 Nilai <span class="text-gold-300">APEC</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+                <div class="p-5 rounded-2xl bg-white/5 border border-gold-400/25 hover:border-gold-400/60 transition-colors">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-10 h-10 rounded-xl gold-gradient text-navy-950 font-extrabold text-lg flex items-center justify-center shrink-0">A</span>
+                        <h3 class="font-bold text-white text-base">Adaptive</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Adaptif dan tanggap terhadap tren serta kebutuhan perawatan barang-barang kulit alami maupun sintesis.
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/5 border border-gold-400/25 hover:border-gold-400/60 transition-colors">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-10 h-10 rounded-xl gold-gradient text-navy-950 font-extrabold text-lg flex items-center justify-center shrink-0">P</span>
+                        <h3 class="font-bold text-white text-base">Professional</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Mengutamakan kualitas produk, tanggung jawab, dan pelayanan pelanggan terbaik.
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/5 border border-gold-400/25 hover:border-gold-400/60 transition-colors">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-10 h-10 rounded-xl gold-gradient text-navy-950 font-extrabold text-lg flex items-center justify-center shrink-0">E</span>
+                        <h3 class="font-bold text-white text-base">Educatif</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Mengedukasi tentang pentingnya pengkilap sepatu ramah lingkungan.           
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/5 border border-gold-400/25 hover:border-gold-400/60 transition-colors">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-10 h-10 rounded-xl gold-gradient text-navy-950 font-extrabold text-lg flex items-center justify-center shrink-0">C</span>
+                        <h3 class="font-bold text-white text-base">Creatif</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Kreatif dalam inovasi produk dan strategi pemasaran yang menarik.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Struktur Organisasi SC (Kartu Foto 3:4 dengan Nama & Jabatan di Dalam Gambar) -->
+    <main class="py-16 md:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-100/70 px-3.5 py-1.5 rounded-full border border-gold-200">Struktur Organisasi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-4 mb-3">
+                    Tim Hebat di Balik <span class="text-gold-gradient">Glossera</span>
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Klik salah satu foto anggota untuk melihat profil lengkap, divisi, tanggung jawab, dan kutipan inspiratifnya.
+                </p>
+            </div>
+
+            <!-- Container Struktur Organisasi yang di-render dari JS -->
+            <div id="teamStructure" class="space-y-6"></div>
+        </div>
+    </main>
+
+    <!-- 4. Footer -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-white">RenewRise SC</h3>
+                    <p class="text-sm text-gold-300 font-medium">Glossera — Grow Together, Shine Brighter</p>
+                    <p class="text-xs text-slate-400 mt-1">Sidoarjo, Jawa Timur, Indonesia</p>
+                </div>
+
+                <a href="https://instagram.com/renewrise_sc_smanika" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] text-slate-400">Instagram</p>
+                        <p class="text-sm font-bold text-white">@renewrise_sc_smanika</p>
+                    </div>
+                </a>
+                <a href="https://wa.me/85746911934" target="_blank" rel="noonpener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] text-slate-400">Whatsapp</p>
+                        <p class="text-sm font-bold text-white">+62 85746911934</p>
+                    </div>
+                </a>
+
+
+                <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full gold-gradient text-navy-950 font-bold text-sm hover:opacity-95 transition-opacity shadow-lg">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Kembali ke Beranda</span>
+                </a>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-500">
+                Copyright &copy; 2026 RenewRise SC. All rights reserved.
+                <a href="https://rafkaxkaka.netlify.app"target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300" >Website by RafkaxKaka</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Anggota (Foto 3:4 + Informasi Lengkap) -->
+    <div id="memberModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm" onclick="closeMemberModalBackdrop(event)">
+        <div class="modal-enter bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold-200 relative grid grid-cols-1 sm:grid-cols-12">
+            <!-- Tombol Tutup -->
+            <button type="button" onclick="closeMemberModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-slate-100 text-navy-900 flex items-center justify-center shadow-md z-20 transition-colors" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <!-- Sisi Kiri: Foto Portrait 3:4 dengan Ukuran Konsisten -->
+            <div class="sm:col-span-5 flex items-center justify-center p-6 sm:p-8 bg-navy-950/95">
+                <div class="relative w-[220px] h-[293px] shrink-0 rounded-xl overflow-hidden bg-navy-900 border-2 border-gold-400/50 shadow-2xl">
+                    <div id="modalPhoto" class="w-full h-full"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F1E36]/95 via-[#0F1E36]/60 to-transparent flex flex-col justify-end p-4 text-left">
+                        <span id="modalRoleOverlay" class="inline-block w-fit px-2.5 py-0.5 rounded-full gold-gradient text-navy-950 text-[10px] font-extrabold uppercase tracking-wider mb-1.5"></span>
+                        <h3 id="modalNameOverlay" class="text-lg font-extrabold text-white leading-tight"></h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Detail Profil, Tanggung Jawab & Kutipan -->
+            <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-cream">
+                <div>
+                    <span id="modalDivision" class="inline-block px-3 py-1 rounded-full bg-navy-900/5 border border-navy-900/10 text-navy-800 text-[11px] font-bold uppercase tracking-wider mb-3"></span>
+                    <h4 id="modalName" class="text-2xl font-extrabold text-navy-900 leading-tight"></h4>
+                    <p id="modalRole" class="text-sm font-semibold text-gold-600 mb-4"></p>
+
+                    <div class="mb-4">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-navy-900/70 mb-1.5">Tanggung Jawab</h5>
+                        <p id="modalResponsibility" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-gold-200/80 text-sm text-navy-800 italic leading-relaxed">
+                        <i class="fa-solid fa-quote-left text-gold-500 mr-1.5"></i>
+                        <span id="modalQuote"></span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="closeMemberModal()" class="mt-6 w-full py-3 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors">
+                    Tutup Profil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // DATA ANGGOTA TIM RENEWRISE SC
+        // Cara mengganti dengan foto asli:
+        // Isi properti `photo: 'foto-raka.jpg'` atau URL gambar pada masing-masing anggota.
+        // Jika `photo` kosong (''), otomatis tampil avatar SVG portrait elegan.
+        // =========================================================================
+        const teamData = {
+            ceo: {
+                name: 'Shielomita Yasmine T',
+                role: 'CEO RenewRise SC',
+                division: 'Executive Board',
+                initials: 'RP',
+                photo: 'shelo.png',
+                color: '#172B4D',
+                accent: '#F3D573',
+                responsibility: 'Memimpin arah strategis RenewRise SC, mengambil keputusan utama perusahaan, serta memastikan seluruh divisi berjalan selaras dengan visi APEC.',
+                quote: 'Kepemimpinan terbaik adalah bertumbuh bersama tim dan memastikan setiap langkah membawa manfaat.'
+            },
+            secretary: {
+                name: 'Nisrina Mega Ahza',
+                role: 'Corporat Secretary RenewRise SC',
+                division: 'Executive Board',
+                initials: 'NP',
+                photo: 'ahza.png',
+                color: '#213D6B',
+                accent: '#F8E7B2',
+                responsibility: 'Mengelola administrasi perusahaan, pencatatan rapat, pengarsipan dokumen penting, serta kelancaran koordinasi antar divisi.',
+                quote: 'Ketelitian dan keteraturan administrasi adalah pondasi kuat berjalannya seluruh perusahaan.'
+            },
+            divisions: [
+                {
+                    id: 'finance',
+                    title: 'Divisi Finance RenewRise SC',
+                    icon: 'fa-solid fa-coins',
+                    inlineRow: true,
+                    leader: {
+                        name: 'Rafka Ardian Saputra',
+                        role: 'Direktor of Finance',
+                        division: 'Divisi Finance',
+                        initials: 'SA',
+                        photo: 'rafka.png',
+                        color: '#134E4A',
+                        accent: '#F3D573',
+                        responsibility: 'Merencanakan anggaran, mengawasi arus kas masuk dan keluar, serta menyusun laporan keuangan, IT Website RenewRise .',
+                        quote: 'SEMANGAT, BERJUANG, SEMOGA DIBERIKAN KELANCARAN. AAMIIN'
+                    },
+                    members: [
+                        {
+                            name: 'Alief Ramadhan E',
+                            role: 'Manager of Finance',
+                            division: 'Divisi Finance',
+                            initials: 'DS',
+                            photo: 'alief.png',
+                            color: '#1E3A5F',
+                            accent: '#F8E7B2',
+                            responsibility: 'Mencatat transaksi harian, mengelola bukti pembayaran, dan membantu perhitungan HPP produk Glossera.',
+                            quote: 'Setiap angka bercerita tentang kerja keras dan perkembangan tim kita.'
+                        }
+                    ]
+                },
+                {
+                    id: 'produksi',
+                    title: 'Divisi Produksi RenewRise SC',
+                    icon: 'fa-solid fa-gears',
+                    leader: {
+                        name: 'Everald Andrias D',
+                        role: 'Direktor of Production',
+                        division: 'Divisi Produksi',
+                        initials: 'BM',
+                        photo: 'everald.png',
+                        color: '#7C2D12',
+                        accent: '#F3D573',
+                        responsibility: 'Mengatur jadwal produksi, ketersediaan bahan baku, dan standar kontrol kualitas (QC) untuk setiap varian Glossera.',
+                        quote: 'Kualitas produk adalah janji yang kami jaga di setiap botol Glossera.'
+                    },
+                    members: [
+                        {
+                            name: 'M. Alfan Aji M',
+                            role: 'Manager of Production',
+                            division: 'Divisi Produksi',
+                            initials: 'AH',
+                            photo: 'aji.png',
+                            color: '#1E293B',
+                            accent: '#F8E7B2',
+                            responsibility: 'Bertugas dalam proses peracikan dan pengisian formula pengkilat sepatu sesuai standar kualitas.',
+                            quote: 'Detail kecil dalam produksi menciptakan hasil kilap yang luar biasa.'
+                        },
+                        {
+                            name: 'M. Naufal Habibie',
+                            role: 'Purchasing Manager',
+                            division: 'Divisi Produksi',
+                            initials: 'CL',
+                            photo: 'habibie.png',
+                            color: '#334155',
+                            accent: '#F8E7B2',
+                            responsibility: 'Merangkai kemasan khusus Glossera versi buket serta memastikan estetika setiap paket sebelum dikirim.',
+                            quote: 'Merangkai kemasan dengan rapi dan sepenuh hati untuk setiap pelanggan.'
+                        },
+                        {
+                            name: 'Erfa Nashwa A',
+                            role: 'Quality Control',
+                            division: 'Divisi Produksi',
+                            initials: 'FN',
+                            photo: 'naswa.png',
+                            color: '#0F172A',
+                            accent: '#F8E7B2',
+                            responsibility: 'Melakukan pengecekan akhir (quality control) dan pelabelan kemasan produk siap jual.',
+                            quote: 'Konsistensi dan kebersihan adalah kunci utama kualitas produk.'
+                        },
+                        {
+                            name: 'Aqilah Nur Aisha',
+                            role: 'RnD Manager',
+                            division: 'Divisi Produksi',
+                            initials: 'IP',
+                            photo: 'caca.png',
+                            color: '#475569',
+                            accent: '#F8E7B2',
+                            responsibility: 'Mengelola stok barang jadi dan perlengkapan kemasan termasuk kain lap lembut.',
+                            quote: 'Berkarya bersama tim produksi membuat setiap target terasa lebih ringan.'
+                        }
+                    ]
+                },
+                {
+                    id: 'marketing',
+                    title: 'Divisi Marketing RenewRise SC',
+                    icon: 'fa-solid fa-bullhorn',
+                    leader: {
+                        name: 'Nadhira Zayna R',
+                        role: 'Direktor Of Marketing',
+                        division: 'Divisi Marketing',
+                        initials: 'AM',
+                        photo: 'Nadhira.png',
+                        color: '#4C1D95',
+                        accent: '#F3D573',
+                        responsibility: 'Merancang strategi promosi, kampanye digital, dan identitas visual Glossera di media sosial.',
+                        quote: 'Cerita yang jujur dan kreatif membuat produk selalu dekat di hati pelanggan.'
+                    },
+                    members: [
+                        {
+                            name: 'Najwa Maulida S',
+                            role: 'Creative Design Manager',
+                            division: 'Divisi Marketing',
+                            initials: 'RK',
+                            photo: 'najwa.png',
+                            color: '#312E81',
+                            accent: '#F8E7B2',
+                            responsibility: 'Membuat desain grafis, poster promosi, dan aset visual untuk kebutuhan konten.',
+                            quote: 'Inovasi visual dan ide segar adalah bahan bakar promosi kita.'
+                        },
+                        {
+                            name: 'Nyoman Amanda M.S',
+                            role: 'Market Research Manager',
+                            division: 'Divisi Marketing',
+                            initials: 'TA',
+                            photo: 'nyoman.png',
+                            color: '#5B21B6',
+                            accent: '#F8E7B2',
+                            responsibility: 'Menyusun jadwal unggahan dan copywriting kreatif untuk Instagram @glossera.renewrise.',
+                            quote: 'Membangun brand yang menginspirasi dimulai dari konten yang bermakna.'
+                        },
+                        {
+                            name: 'Ronan Naufal Ibrahimovic S',
+                            role: 'Market Research Manager',
+                            division: 'Divisi Marketing',
+                            initials: 'YP',
+                            photo: 'ronan.png',
+                            color: '#3730A3',
+                            accent: '#F8E7B2',
+                            responsibility: 'Mengambil dokumentasi foto/video produk serta menganalisis jangkauan kampanye.',
+                            quote: 'Menghubungkan Glossera dengan audiens yang tepat setiap hari.'
+                        }
+                    ]
+                },
+                {
+                    id: 'sales',
+                    title: 'Divisi Sales RenewRise SC',
+                    icon: 'fa-solid fa-bag-shopping',
+                    leader: {
+                        name: 'Jasmine Aisyah Nur L',
+                        role: 'Direktor Of Sales',
+                        division: 'Divisi Sales',
+                        initials: 'KW',
+                        photo: 'jasmine.png',
+                        color: '#1E3A8A',
+                        accent: '#F3D573',
+                        responsibility: 'Memimpin strategi penjualan langsung maupun daring, menetapkan target, dan menjaga kepuasan pelanggan.',
+                        quote: 'Pelayanan yang tulus adalah strategi penjualan terbaik sepanjang masa.'
+                    },
+                    members: [
+                        {
+                            name: 'Ahmad Fahmi C',
+                            role: 'Sales Inventory Manager',
+                            division: 'Divisi Sales',
+                            initials: 'LP',
+                            photo: 'fahmi.png',
+                            color: '#1D4ED8',
+                            accent: '#F8E7B2',
+                            responsibility: 'Melayani pertanyaan pembeli dan mengelola pesanan pelanggan dengan ramah dan cepat.',
+                            quote: 'Senyum dan keramahan membuka pintu kepercayaan setiap pembeli.'
+                        },
+                        {
+                            name: 'Bennedictus Aaron T',
+                            role: 'sales inventory manager',
+                            division: 'Divisi Sales',
+                            initials: 'BS',
+                            photo: 'ben.png',
+                            color: '#0369A1',
+                            accent: '#F8E7B2',
+                            responsibility: 'Menjalankan penjualan langsung di bazar maupun kegiatan sekolah dan komunitas.',
+                            quote: 'Pantang menyerah dalam mencapai target dan membantu kebutuhan pelanggan.'
+                        },
+                        {
+                            name: 'Ardian Gusti Ibra R',
+                            role: 'sales inventory manager',
+                            division: 'Divisi Sales',
+                            initials: 'MM',
+                            photo: 'ibra.png',
+                            color: '#0C4A6E',
+                            accent: '#F8E7B2',
+                            responsibility: 'Mencatat data pemesanan dan memastikan distribusi produk sampai ke tangan pembeli dengan baik.',
+                            quote: 'Setiap transaksi adalah awal dari hubungan jangka panjang dengan pelanggan.'
+                        }
+                    ]
+                },
+                {
+                    id: 'pr-hrd',
+                    title: 'Divisi PR & HRD RenewRise SC',
+                    icon: 'fa-solid fa-users-gear',
+                    pairLeaders: [
+                        {
+                            name: 'Naflah Mufidah',
+                            role: 'Direktor Of Public Relations',
+                            division: 'Divisi Public Relations (PR)',
+                            initials: 'DK',
+                            photo: 'naflah.png',
+                            color: '#134E4A',
+                            accent: '#F3D573',
+                            responsibility: 'Membangun hubungan baik dengan mitra, pelanggan, serta menjaga citra positif RenewRise SC di publik.',
+                            quote: 'Komunikasi yang baik menjembatani perusahaan dengan masyarakat luas.'
+                        },
+                        {
+                            name: 'Alika Putri Zaenal',
+                            role: 'Direktor of Human Resources',
+                            division: 'Divisi Human Resources (HRD)',
+                            initials: 'GR',
+                            photo: 'alika.png',
+                            color: '#831843',
+                            accent: '#F3D573',
+                            responsibility: 'Mengembangkan potensi anggota, menjaga kekompakan tim, dan menciptakan budaya kerja yang positif.',
+                            quote: 'Aset terbesar perusahaan adalah orang-orang hebat yang tumbuh di dalamnya.'
+                        }
+                    ]
+                },
+                {
+                    id: 'volunteer',
+                    title: 'Tim Volunteer RenewRise SC',
+                    icon: 'fa-solid fa-hand-holding-heart',
+                    leader: null,
+                    members: [
+                        {
+                            name: 'Aulia Putri Nur M.K.W',
+                            role: 'Volunteer',
+                            division: 'Tim Volunteer',
+                            initials: 'HS',
+                            photo: 'aulia.png',
+                            color: '#92400E',
+                            accent: '#F8E7B2',
+                            responsibility: 'Membantu kelancaran operasional acara, promosi, dan distribusi produk Glossera.',
+                            quote: 'Senang dapat berkontribusi dan belajar bersama tim RenewRise SC.'
+                        },
+                        {
+                            name: 'Ghaidah Putri Herma',
+                            role: 'Volunteer',
+                            division: 'Tim Volunteer',
+                            initials: 'IF',
+                            photo: 'herma.png',
+                            color: '#78350F',
+                            accent: '#F8E7B2',
+                            responsibility: 'Mendukung persiapan bazar, dokumentasi lapangan, dan pelayanan pengunjung.',
+                            quote: 'Bekerja sama dalam kebaikan selalu memberi pengalaman berharga.'
+                        },
+                        {
+                            name: 'Davina Anisyah K',
+                            role: 'Volunteer',
+                            division: 'Tim Volunteer',
+                            initials: 'KA',
+                            photo: 'davina.png',
+                            color: '#B45309',
+                            accent: '#F8E7B2',
+                            responsibility: 'Membantu pengemasan pesanan dan menyebarkan informasi promosi ke rekan sekitar.',
+                            quote: 'Berpartisipasi aktif demi suksesnya setiap kegiatan Glossera.'
+                        },
+                        {
+                            name: 'Nafa Sarita',
+                            role: 'Volunteer',
+                            division: 'Tim Volunteer',
+                            initials: 'LH',
+                            photo: 'nafa.png',
+                            color: '#451A03',
+                            accent: '#F8E7B2',
+                            responsibility: 'Membantu logistik kegiatan dan koordinasi kebutuhan teknis saat acara berlangsung.',
+                            quote: 'Semangat kolaborasi membuat setiap tantangan menjadi peluang belajar.'
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Helper: tampilkan foto asli jika tersedia, atau avatar SVG portrait 3:4
+        function renderPhotoContent(member) {
+            if (member.photo && member.photo.trim() !== '') {
+                return `<img src="${member.photo}" alt="${member.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">`;
+            }
+            return `
+                <svg viewBox="0 0 180 240" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg-${member.initials}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${member.color}"/>
+                            <stop offset="100%" stop-color="#091324"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="180" height="240" fill="url(#bg-${member.initials})"/>
+                    <!-- Siluet bahu & kepala portrait halus -->
+                    <circle cx="90" cy="86" r="34" fill="${member.accent}" opacity="0.22"/>
+                    <path d="M24 240C24 182 52 150 90 150C128 150 156 182 156 240" fill="${member.accent}" opacity="0.18"/>
+                    <text x="90" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" letter-spacing="2" opacity="0.92">${member.initials}</text>
+                </svg>
+            `;
+        }
+        // Helper: Kartu Portrait 3:4 dengan Ukuran 100% KONSISTEN (220px x 293px)
+        // Nama & Jabatan berada DI DALAM gambar di bagian bawah dengan gradasi navy gelap
+        function renderPortraitCard(member, isHighlighted = false) {
+            const safeData = encodeURIComponent(JSON.stringify(member));
+            const ringStyle = isHighlighted ? 'border-gold-400/80 hover:border-gold-300 ring-1 ring-gold-400/30' : 'border-navy-900/15 hover:border-gold-400';
+
+            return `
+                <button type="button" onclick="openMemberModal('${safeData}')" class="group relative w-[220px] h-[293px] shrink-0 rounded-xl overflow-hidden border-2 ${ringStyle} shadow-md hover:shadow-2xl transition-all duration-300 focus:outline-none text-left bg-navy-900">
+                    <!-- Full-bleed Photo / Avatar -->
+                    <div class="absolute inset-0 w-full h-full">
+                        ${renderPhotoContent(member)}
+                    </div>
+
+                    <!-- Gradasi Navy Gelap di Bagian Bawah agar Nama & Jabatan Jelas -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F1E36]/95 via-[#0F1E36]/60 to-transparent flex flex-col justify-end p-4">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full ${isHighlighted ? 'gold-gradient text-navy-950' : 'bg-gold-400/20 text-gold-300 border border-gold-400/40'} text-[10px] font-extrabold uppercase tracking-wider mb-1.5 backdrop-blur-sm">
+                            ${member.role}
+                        </span>
+                        <h4 class="text-base font-extrabold text-white leading-snug drop-shadow-sm group-hover:text-gold-200 transition-colors">
+                            ${member.name}
+                        </h4>
+                    </div>
+                </button>
+            `;
+        }
+
+        // Helper: Pembatas Divisi dengan Logo/Ikon
+        function renderDivisionDivider(iconClass, title) {
+            return `
+                <div class="pt-12 pb-6 flex items-center gap-4">
+                    <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-400/60 to-gold-500"></div>
+                    <div class="inline-flex items-center gap-3 px-5 sm:px-6 py-3 rounded-2xl bg-navy-900 text-white border border-gold-400/50 shadow-lg">
+                        <div class="w-9 h-9 rounded-xl gold-gradient text-navy-950 flex items-center justify-center shrink-0">
+                            <i class="${iconClass} text-base"></i>
+                        </div>
+                        <span class="font-serif font-bold text-sm sm:text-base tracking-wide">${title}</span>
+                    </div>
+                    <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold-400/60 to-gold-500"></div>
+                </div>
+            `;
+        }
+
+        // Render seluruh struktur organisasi dengan layout Flexbox seragam
+        function renderTeamPage() {
+            const container = document.getElementById('teamStructure');
+            let html = '';
+
+            // 1. CEO di paling atas (tengah)
+            html += `
+                <div class="flex flex-wrap justify-center gap-6">
+                    ${renderPortraitCard(teamData.ceo, true)}
+                </div>
+                <div class="connector-v"></div>
+                <!-- 2. Secretary di bawah CEO (tengah) -->
+                <div class="flex flex-wrap justify-center gap-6">
+                    ${renderPortraitCard(teamData.secretary, true)}
+                </div>
+            `;
+
+            // 3. Loop semua divisi
+            teamData.divisions.forEach(div => {
+                html += renderDivisionDivider(div.icon, div.title);
+
+                // Jika ada pasangan ketua (PR & HRD)
+                if (div.pairLeaders && div.pairLeaders.length > 0) {
+                    html += `
+                        <div class="flex flex-wrap justify-center gap-6">
+                            ${div.pairLeaders.map(leader => renderPortraitCard(leader, true)).join('')}
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Jika ketua dan anggota ditampilkan berdampingan dalam 1 baris (Finance)
+                if (div.inlineRow && div.leader && div.members && div.members.length > 0) {
+                    html += `
+                        <div class="flex flex-wrap justify-center gap-6">
+                            ${renderPortraitCard(div.leader, true)}
+                            ${div.members.map(m => renderPortraitCard(m, false)).join('')}
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Jika ada 1 Ketua Divisi di baris atas
+                if (div.leader) {
+                    html += `
+                        <div class="flex flex-wrap justify-center gap-6 mb-6">
+                            ${renderPortraitCard(div.leader, true)}
+                        </div>
+                    `;
+                }
+
+                // Jika ada Anggota / Volunteer (semua ukuran kartu tetap sama persis)
+                if (div.members && div.members.length > 0) {
+                    html += `
+                        <div class="flex flex-wrap justify-center gap-6 max-w-5xl mx-auto">
+                            ${div.members.map(m => renderPortraitCard(m, false)).join('')}
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Buka Modal Profil Anggota
+        function openMemberModal(encodedData) {
+            const member = JSON.parse(decodeURIComponent(encodedData));
+            document.getElementById('modalPhoto').innerHTML = renderPhotoContent(member);
+            document.getElementById('modalRoleOverlay').textContent = member.role;
+            document.getElementById('modalNameOverlay').textContent = member.name;
+            document.getElementById('modalDivision').textContent = member.division;
+            document.getElementById('modalName').textContent = member.name;
+            document.getElementById('modalRole').textContent = member.role;
+            document.getElementById('modalResponsibility').textContent = member.responsibility || 'Berkontribusi aktif bersama seluruh tim RenewRise SC.';
+            document.getElementById('modalQuote').textContent = member.quote;
+
+            document.getElementById('memberModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMemberModal() {
+            document.getElementById('memberModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function closeMemberModalBackdrop(event) {
+            if (event.target.id === 'memberModal') closeMemberModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMemberModal();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        renderTeamPage();
+    </script>
+</body>
+</html>
